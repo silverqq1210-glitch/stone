@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentRules Studio — AI Coding 规则与 MCP 配置一键生成器</title>
+  <meta name="description" content="免费开源的 AI Coding 规则与 MCP 配置生成器：一键生成 CLAUDE.md、AGENTS.md、Cursor .mdc、Copilot Instructions 与 mcp.json。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-logo">⚡</span>
+        <span class="brand-name">AgentRules Studio</span>
+        <span class="badge">Open Source</span>
+      </div>
+      <nav class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button">EN / 中文</button>
+        <a id="githubLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a id="topProBtn" class="btn btn-primary" href="#pro-section">获取 Pro 行业套件</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-i18n="heroTitle">一键生成全套 AI Coding 规则与 MCP 配置</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        同时适配 Claude Code (CLAUDE.md)、Cursor (.mdc)、Codex (AGENTS.md)、GitHub Copilot 与 MCP Server。纯浏览器本地运行，零注册、零上传、免费开源。
+      </p>
+      <div class="hero-pills">
+        <span class="pill">CLAUDE.md</span>
+        <span class="pill">AGENTS.md</span>
+        <span class="pill">.cursor/rules/project.mdc</span>
+        <span class="pill">.github/copilot-instructions.md</span>
+        <span class="pill">mcp.json</span>
+      </div>
+    </section>
+
+    <section class="studio-grid">
+      <aside class="panel config-panel">
+        <h2 data-i18n="configTitle">1. 选择你的项目配置</h2>
+
+        <div class="form-group">
+          <label for="projectName" data-i18n="labelProjectName">项目名称</label>
+          <input id="projectName" type="text" value="my-awesome-app" placeholder="例如：saas-starter" />
+        </div>
+
+        <div class="form-group">
+          <label for="techStack" data-i18n="labelStack">核心技术栈</label>
+          <select id="techStack">
+            <option value="nextjs">Next.js (App Router + TypeScript + Tailwind)</option>
+            <option value="react">React + Vite + TypeScript</option>
+            <option value="vue">Vue 3 + Pinia + TypeScript</option>
+            <option value="python-fastapi">Python + FastAPI + Pydantic v2</option>
+            <option value="node-express">Node.js + Express/NestJS + TypeScript</option>
+            <option value="go">Go (Gin/Fiber + Clean Architecture)</option>
+            <option value="general">通用多语言项目</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="responseLang" data-i18n="labelAgentLang">AI 注释与回复语言</label>
+          <select id="responseLang">
+            <option value="zh">简体中文（代码与标识符用英文）</option>
+            <option value="en">English Only</option>
+            <option value="bilingual">中英双语注释</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="labelGuardrails">工程红线与规范（可多选）</label>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" name="guardrail" value="strict-types" checked /> <span data-i18n="gStrictTypes">严格类型检查（禁止 any / 未类型化参数）</span></label>
+            <label class="check-item"><input type="checkbox" name="guardrail" value="unit-tests" checked /> <span data-i18n="gUnitTests">修改逻辑必须附带单元测试</span></label>
+            <label class="check-item"><input type="checkbox" name="guardrail" value="security" checked /> <span data-i18n="gSecurity">严禁硬编码密钥与 SQL/XSS 注入</span></label>
+            <label class="check-item"><input type="checkbox" name="guardrail" value="small-diff" checked /> <span data-i18n="gSmallDiff">最小化改动原则（不顺手重构无关代码）</span></label>
+            <label class="check-item"><input type="checkbox" name="guardrail" value="plan-first" /> <span data-i18n="gPlanFirst">复杂任务先输出修改计划再写代码</span></label>
+            <label class="check-item"><input type="checkbox" name="guardrail" value="conventional-commits" /> <span data-i18n="gCommits">强制 Conventional Commits 提交规范</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="labelMcp">预置 MCP Server（生成 mcp.json）</label>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" name="mcp" value="filesystem" checked /> <span>Filesystem（本地文件读写）</span></label>
+            <label class="check-item"><input type="checkbox" name="mcp" value="github" checked /> <span>GitHub（PR / Issue / 仓库管理）</span></label>
+            <label class="check-item"><input type="checkbox" name="mcp" value="fetch" checked /> <span>Fetch（网页文档抓取）</span></label>
+            <label class="check-item"><input type="checkbox" name="mcp" value="postgres" /> <span>PostgreSQL（只读数据库查询）</span></label>
+            <label class="check-item"><input type="checkbox" name="mcp" value="playwright" /> <span>Playwright（浏览器自动化测试）</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customNotes" data-i18n="labelCustomNotes">自定义补充规则（可选）</label>
+          <textarea id="customNotes" rows="3" placeholder="例如：所有 API 返回统一使用 { code, data, message } 结构；禁止引入 moment.js"></textarea>
+        </div>
+
+        <div class="action-row">
+          <button id="downloadAllBtn" class="btn btn-primary full-width" type="button" data-i18n="btnDownloadAll">
+            一键下载全套配置文件（5 个文件）
+          </button>
+        </div>
+      </aside>
+
+      <section class="panel preview-panel">
+        <div class="preview-header">
+          <h2 data-i18n="previewTitle">2. 实时预览与复制</h2>
+          <div class="preview-actions">
+            <button id="copyBtn" class="btn btn-secondary" type="button" data-i18n="btnCopy">复制当前文件</button>
+            <button id="downloadOneBtn" class="btn btn-ghost" type="button" data-i18n="btnDownloadOne">下载当前文件</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-target="claude" role="tab" type="button">CLAUDE.md</button>
+          <button class="tab" data-target="agents" role="tab" type="button">AGENTS.md</button>
+          <button class="tab" data-target="cursor" role="tab" type="button">.cursor/rules/project.mdc</button>
+          <button class="tab" data-target="copilot" role="tab" type="button">copilot-instructions.md</button>
+          <button class="tab" data-target="mcp" role="tab" type="button">mcp.json</button>
+        </div>
+
+        <div class="file-meta">
+          <span id="filePathDisplay">CLAUDE.md</span>
+          <span id="copyStatus" class="copy-status"></span>
+        </div>
+
+        <pre class="code-output"><code id="codePreview"></code></pre>
+      </section>
+    </section>
+
+    <section class="panel cli-banner">
+      <div>
+        <h3 data-i18n="cliTitle">喜欢命令行？零依赖 Python CLI 一键初始化</h3>
+        <p data-i18n="cliSub">无需安装 Node.js 或任何第三方包，下载仓库后一条命令直接在项目根目录生成全部配置。</p>
+      </div>
+      <pre class="cli-code"><code>python3 cli/agentrules.py --name my-app --stack nextjs --lang zh --out ./my-app</code></pre>
+    </section>
+
+    <section id="pro-section" class="pro-card">
+      <div class="pro-badge" data-i18n="proBadge">🔥 进阶变现推荐 · 支持微信 / 支付宝</div>
+      <div class="pro-grid">
+        <div>
+          <h2 data-i18n="proTitle">AgentRules Pro 生产级行业规则套件（10 套完整模板）</h2>
+          <p class="pro-desc" data-i18n="proDesc">
+            基础生成器永久免费开源。如果你不想从零踩坑，直接拿走我们打磨好的 10 套生产级垂直场景规则包、多 Agent 协作拆解协议、安全审计清单与 CI/CD 模板，复制进项目即用。
+          </p>
+          <ul class="pro-list">
+            <li>✅ <strong>全栈 SaaS 实战包</strong>：Next.js + 数据库迁移 + 支付回调防重放规则</li>
+            <li>✅ <strong>Python AI/FastAPI 工程包</strong>：异步并发、Pydantic 校验、防 Prompt 注入</li>
+            <li>✅ <strong>多 Agent 协作协议</strong>：架构师 → 开发 → 代码审查 → QA 四角色接力模板</li>
+            <li>✅ <strong>老项目安全重构包</strong>：防破坏性修改、渐进式补单测与安全审计清单</li>
+            <li>✅ <strong>微信小程序 / Vue3 管理后台 / MCP 生产配置 / Git CI 模板</strong></li>
+          </ul>
+        </div>
+        <div class="pro-cta-box">
+          <div class="price-row">
+            <span id="proPrice" class="price-now">¥39</span>
+            <span id="proOriginalPrice" class="price-old">¥99</span>
+          </div>
+          <p class="price-note" data-i18n="proPriceNote">一次买断 · 永久免费更新 · 付款后自动发货</p>
+          <a id="proBuyBtn" class="btn btn-primary btn-lg full-width" href="#" target="_blank" rel="noopener noreferrer" data-i18n="proBuyCta">
+            立即获取 Pro 套件（微信 / 支付宝）
+          </a>
+          <a id="sponsorBtn" class="btn btn-ghost full-width" href="#" target="_blank" rel="noopener noreferrer" data-i18n="sponsorCta">
+            免费工具帮到你了？请作者喝杯咖啡 ☕
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 AgentRules Studio · MIT License</span>
+      <span>100% Client-Side · Zero Tracking · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
