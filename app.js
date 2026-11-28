@@ -2,8 +2,9 @@
   const cfg = Object.assign(
     {
       githubRepoUrl: "https://github.com/silverqq1210-glitch/stone",
-      proCheckoutUrl: "#pro-section",
-      sponsorUrl: "#pro-section"
+      contactEmail: "silverqq1210@gmail.com",
+      proPriceDisplay: "¥39",
+      proOriginalPriceDisplay: "¥99"
     },
     window.AGENTRULES_CONFIG || {}
   );
@@ -378,10 +379,41 @@ ${customSection}`;
 
   function initLinks() {
     document.getElementById("githubLink").href = cfg.githubRepoUrl || "#";
-    document.getElementById("proBuyBtn").href = cfg.proCheckoutUrl || "#";
-    document.getElementById("sponsorBtn").href = cfg.sponsorUrl || "#";
     if (cfg.proPriceDisplay) document.getElementById("proPrice").textContent = cfg.proPriceDisplay;
     if (cfg.proOriginalPriceDisplay) document.getElementById("proOriginalPrice").textContent = cfg.proOriginalPriceDisplay;
+    const emailEl = document.getElementById("contactEmailDisplay");
+    if (emailEl && cfg.contactEmail) emailEl.textContent = cfg.contactEmail;
+  }
+
+  function openPayModal(mode) {
+    const modal = document.getElementById("payModal");
+    const titleEl = document.getElementById("payModalTitle");
+    const subEl = document.getElementById("payModalSub");
+    const deliveryBox = document.getElementById("deliveryBox");
+    if (!modal) return;
+
+    if (mode === "sponsor") {
+      titleEl.textContent = currentLang === "zh" ? "请作者喝杯咖啡 ☕" : "Buy the Author a Coffee ☕";
+      subEl.textContent = currentLang === "zh"
+        ? "感谢支持开源！金额随意，你的鼓励是我们持续维护的最大动力。"
+        : "Thanks for supporting open source! Any amount helps keep this tool free.";
+      deliveryBox.style.display = "none";
+    } else {
+      const price = cfg.proPriceDisplay || "¥39";
+      titleEl.textContent = currentLang === "zh"
+        ? `获取 AgentRules Pro 行业套件（${price}）`
+        : `Get AgentRules Pro Pack (${price})`;
+      subEl.textContent = currentLang === "zh"
+        ? "扫码支付后，我们将把完整 10 套生产级模板压缩包发送至你的邮箱"
+        : "Scan to pay, then leave your email in the note or send a screenshot for delivery.";
+      deliveryBox.style.display = "block";
+    }
+    modal.hidden = false;
+  }
+
+  function closePayModal() {
+    const modal = document.getElementById("payModal");
+    if (modal) modal.hidden = true;
   }
 
   function bindEvents() {
@@ -428,6 +460,26 @@ ${customSection}`;
     document.getElementById("langToggle").addEventListener("click", () => {
       currentLang = currentLang === "zh" ? "en" : "zh";
       applyI18n();
+    });
+
+    document.getElementById("proBuyBtn").addEventListener("click", () => openPayModal("pro"));
+    document.getElementById("sponsorBtn").addEventListener("click", () => openPayModal("sponsor"));
+    document.getElementById("payModalClose").addEventListener("click", closePayModal);
+    document.getElementById("payModal").addEventListener("click", (e) => {
+      if (e.target.id === "payModal") closePayModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePayModal();
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      const email = cfg.contactEmail || "your-email@example.com";
+      await navigator.clipboard.writeText(email);
+      const statusEl = document.getElementById("emailCopyStatus");
+      statusEl.textContent = currentLang === "zh" ? "邮箱已复制 ✓" : "Email copied ✓";
+      setTimeout(() => {
+        statusEl.textContent = "";
+      }, 2000);
     });
   }
 

@@ -159,13 +159,13 @@
             <span id="proPrice" class="price-now">¥39</span>
             <span id="proOriginalPrice" class="price-old">¥99</span>
           </div>
-          <p class="price-note" data-i18n="proPriceNote">一次买断 · 永久免费更新 · 付款后自动发货</p>
-          <a id="proBuyBtn" class="btn btn-primary btn-lg full-width" href="#" target="_blank" rel="noopener noreferrer" data-i18n="proBuyCta">
+          <p class="price-note" data-i18n="proPriceNote">一次买断 · 永久免费更新 · 扫码支付后发邮箱交付</p>
+          <button id="proBuyBtn" class="btn btn-primary btn-lg full-width" type="button" data-i18n="proBuyCta">
             立即获取 Pro 套件（微信 / 支付宝）
-          </a>
-          <a id="sponsorBtn" class="btn btn-ghost full-width" href="#" target="_blank" rel="noopener noreferrer" data-i18n="sponsorCta">
+          </button>
+          <button id="sponsorBtn" class="btn btn-ghost full-width" type="button" data-i18n="sponsorCta">
             免费工具帮到你了？请作者喝杯咖啡 ☕
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -177,6 +177,68 @@
       <span>100% Client-Side · Zero Tracking · Hosted on GitHub Pages</span>
     </div>
   </footer>
+
+  <div id="payModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="payModalTitle">获取 AgentRules Pro 行业套件（¥39）</h3>
+          <p id="payModalSub" class="modal-sub">扫码支付后，我们将把完整 10 套生产级模板压缩包发送至你的邮箱</p>
+        </div>
+        <button id="payModalClose" class="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+
+      <div class="qr-grid">
+        <div class="qr-card qr-wechat">
+          <div class="qr-title">微信扫码支付</div>
+          <div class="qr-box">
+            <img
+              src="./assets/wechat-pay.jpeg"
+              alt="微信收款码"
+              class="qr-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="qr-placeholder">
+              <span>微信收款码预留位</span>
+              <small>请将图片放到<br />assets/wechat-pay.jpeg</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-card qr-alipay">
+          <div class="qr-title">支付宝扫码支付</div>
+          <div class="qr-box">
+            <img
+              src="./assets/alipay.jpeg"
+              alt="支付宝收款码"
+              class="qr-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="qr-placeholder">
+              <span>支付宝收款码预留位</span>
+              <small>请将图片放到<br />assets/alipay.jpeg</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="deliveryBox" class="delivery-box">
+        <div class="delivery-title">发货方式（2 步完成）</div>
+        <ol class="delivery-steps">
+          <li>扫码支付 <strong>¥39</strong>，并在转账备注中填写你的<strong>接收邮箱</strong>。</li>
+          <li>或将付款截图发送至下方联系邮箱，收到后 <strong>24 小时内</strong>发送 <code>AgentRules-Pro-Pack-v1.0.zip</code>。</li>
+        </ol>
+        <div class="contact-bar">
+          <div>
+            <span class="contact-label">发货联系邮箱：</span>
+            <code id="contactEmailDisplay">silverqq1210@gmail.com</code>
+          </div>
+          <button id="copyEmailBtn" class="btn btn-secondary btn-sm" type="button">复制邮箱</button>
+        </div>
+        <div id="emailCopyStatus" class="copy-status"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>
