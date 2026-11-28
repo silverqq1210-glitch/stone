@@ -139,7 +139,7 @@
     </section>
 
     <section id="pro-section" class="pro-card">
-      <div class="pro-badge" data-i18n="proBadge">🔥 进阶变现推荐 · 支持微信 / 支付宝</div>
+      <div class="pro-badge" data-i18n="proBadge">🔥 进阶变现推荐 · 支持微信支付</div>
       <div class="pro-grid">
         <div>
           <h2 data-i18n="proTitle">AgentRules Pro 生产级行业规则套件（10 套完整模板）</h2>
@@ -159,9 +159,9 @@
             <span id="proPrice" class="price-now">¥39</span>
             <span id="proOriginalPrice" class="price-old">¥99</span>
           </div>
-          <p class="price-note" data-i18n="proPriceNote">一次买断 · 永久免费更新 · 扫码支付后发邮箱交付</p>
+          <p class="price-note" data-i18n="proPriceNote">一次买断 · 永久免费更新 · 微信扫码支付后发邮箱交付</p>
           <button id="proBuyBtn" class="btn btn-primary btn-lg full-width" type="button" data-i18n="proBuyCta">
-            立即获取 Pro 套件（微信 / 支付宝）
+            立即获取 Pro 套件（微信扫码）
           </button>
           <button id="sponsorBtn" class="btn btn-ghost full-width" type="button" data-i18n="sponsorCta">
             免费工具帮到你了？请作者喝杯咖啡 ☕
@@ -183,12 +183,12 @@
       <div class="modal-header">
         <div>
           <h3 id="payModalTitle">获取 AgentRules Pro 行业套件（¥39）</h3>
-          <p id="payModalSub" class="modal-sub">扫码支付后，我们将把完整 10 套生产级模板压缩包发送至你的邮箱</p>
+          <p id="payModalSub" class="modal-sub">微信扫码支付后，我们将把完整 10 套生产级模板压缩包发送至你的邮箱</p>
         </div>
         <button id="payModalClose" class="modal-close" type="button" aria-label="关闭">×</button>
       </div>
 
-      <div class="qr-grid">
+      <div class="qr-grid qr-grid-single">
         <div class="qr-card qr-wechat">
           <div class="qr-title">微信扫码支付</div>
           <div class="qr-box">
@@ -201,22 +201,6 @@
             <div class="qr-placeholder">
               <span>微信收款码预留位</span>
               <small>请将图片放到<br />assets/wechat-pay.jpeg</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="qr-card qr-alipay">
-          <div class="qr-title">支付宝扫码支付</div>
-          <div class="qr-box">
-            <img
-              src="./assets/alipay.jpeg"
-              alt="支付宝收款码"
-              class="qr-img"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="qr-placeholder">
-              <span>支付宝收款码预留位</span>
-              <small>请将图片放到<br />assets/alipay.jpeg</small>
             </div>
           </div>
         </div>

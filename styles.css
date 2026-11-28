@@ -504,6 +504,12 @@ textarea:focus {
   margin-bottom: 18px;
 }
 
+.qr-grid-single {
+  grid-template-columns: 1fr;
+  max-width: 270px;
+  margin: 0 auto 18px;
+}
+
 .qr-card {
   background: var(--code-bg);
   border: 1px solid var(--panel-border);
